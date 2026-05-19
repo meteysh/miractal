@@ -1,0 +1,7 @@
+/vendor/
+/secrets/*.key
+/secrets/db_username
+/secrets/db_password
+/secrets/db_root_password
+/.idea/
+/.phpunit.result.cache
