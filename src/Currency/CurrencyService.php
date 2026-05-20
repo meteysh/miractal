@@ -28,6 +28,10 @@ class CurrencyService
 
         $businessDays = $this->collectBusinessDays($from, $to);
 
+        if (empty($businessDays)) {
+            throw new InvalidArgumentException('No business days in the requested date range');
+        }
+
         $result = [];
         foreach ($businessDays as $date) {
             $cbrDate = $date->format('d/m/Y');

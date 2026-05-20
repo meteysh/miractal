@@ -114,6 +114,16 @@ class CurrencyServiceTest extends TestCase
         $this->assertArrayHasKey('USD', $result['2024-01-12']);
     }
 
+    public function testEmptyRatesFromCbrReturnsError(): void
+    {
+        $this->client->method('fetchRates')
+            ->willThrowException(new RuntimeException('No rates returned by CBR for date 10/01/2024'));
+
+        $result = $this->service->getRates('2024-01-10', null, null);
+
+        $this->assertArrayHasKey('error', $result['2024-01-10']);
+    }
+
     public function testInvalidDateFormatThrowsException(): void
     {
         $this->expectException(InvalidArgumentException::class);

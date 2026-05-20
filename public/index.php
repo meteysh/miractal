@@ -96,6 +96,14 @@ try {
 
             try {
                 $result = $service->getRates($dateFrom, $dateTo, $currencyCode);
+
+                $allFailed = count(array_filter($result, fn($v) => isset($v['error']))) === count($result);
+                if ($allFailed) {
+                    http_response_code(503);
+                    echo json_encode(['error' => 'Service Unavailable', 'message' => 'CBR service is currently unavailable']);
+                    exit;
+                }
+
                 echo json_encode($result, JSON_UNESCAPED_UNICODE);
             } catch (InvalidArgumentException $e) {
                 http_response_code(422);

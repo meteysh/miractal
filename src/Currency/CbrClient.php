@@ -48,6 +48,10 @@ class CbrClient implements RatesClientInterface
             ];
         }
 
+        if (empty($rates)) {
+            throw new RuntimeException("No rates returned by CBR for date $date");
+        }
+
         return $rates;
     }
 }
