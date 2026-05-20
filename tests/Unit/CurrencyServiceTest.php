@@ -124,6 +124,17 @@ class CurrencyServiceTest extends TestCase
         $this->assertArrayHasKey('error', $result['2024-01-10']);
     }
 
+    public function testAllWeekendsRangeThrowsException(): void
+    {
+        /** 2024-01-13 = Saturday, 2024-01-14 = Sunday */
+        $this->client->expects($this->never())->method('fetchRates');
+
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('No business days in the requested date range');
+
+        $this->service->getRates('2024-01-13', '2024-01-14', null);
+    }
+
     public function testInvalidDateFormatThrowsException(): void
     {
         $this->expectException(InvalidArgumentException::class);
